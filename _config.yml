@@ -63,7 +63,7 @@ collections:
   posts:
     title: Blog # Blog section
     output: true
-    description: "My thoughts and ideas" # The post list page content
+    description: "随笔记录。" # The post list page content
     feature_text: |
       Welcome to the blog
     feature_image: "https://picsum.photos/2560/600?image=866"
@@ -72,13 +72,13 @@ collections:
     title: Notes
     output: true
     permalink: /notes/:name/
-    description: "学习与日常笔记。"
+    description: "深度学习与其他。"
 
   stories:
     title: Story
     output: true
     permalink: /story/:name/
-    description: "故事与随笔。"
+    description: "原创故事与同人。"
 
 
 # 6. Jekyll collections settings
