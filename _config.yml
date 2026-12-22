@@ -16,7 +16,6 @@ exclude:
 - CONTRIBUTING.md
 - screenshot.png
 - elements.md
-- _stories
 - LICENSE
 - CNAME
 - Gemfile
@@ -75,6 +74,12 @@ collections:
     permalink: /notes/:name/
     description: "学习与日常笔记。"
 
+  stories:
+    title: Story
+    output: true
+    permalink: /story/:name/
+    description: "故事与随笔。"
+
 
 # 6. Jekyll collections settings
 defaults:
@@ -99,6 +104,12 @@ defaults:
   - scope:
       path: ""
       type: "notes"
+    values:
+      layout: post
+
+  - scope:
+      path: ""
+      type: "stories"
     values:
       layout: post
 
@@ -141,7 +152,7 @@ navigation_header:
 - title: Notes
   url: /notes/
 - title: Story
-  url: https://github.com/bluesubmarine/private-story
+  url: /story/
 - title: Search
   url: /search/
 

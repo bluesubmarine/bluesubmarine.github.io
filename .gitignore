@@ -6,6 +6,5 @@ alembic-jekyll-theme-*.gem
 Gemfile.lock
 **/Gemfile.lock
 
-# Story content belongs in the separate private repository.
-/_stories/
+# Keep private repository copies out of the public website.
 /private-story/
