@@ -1,0 +1,29 @@
+---
+layout: default
+---
+
+{% include site-header.html %}
+{% assign collectiondata = site.collections | where: "label", page.collectionpage | first %}
+<main class="main  container">
+  <div class="content">
+    <article class="article  article--page  typeset">
+      <h1>{{ collectiondata.title | escape }}</h1>
+      {{ collectiondata.description | markdownify }}
+    </article>
+    <section class="section  typeset">
+      <ul class="list  list--posts">
+        {% assign articles = collectiondata.docs | sort: "date" | reverse %}
+        {% for article in articles %}
+          <li class="item  item--post">
+            <article class="article  article--post">
+              <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
+              <small class="small  post-meta"><time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%Y-%m-%d" }}</time></small>
+              {{ article.excerpt | markdownify | truncatewords: 60 }}
+            </article>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  </div>
+</main>
+{% include site-footer.html %}
