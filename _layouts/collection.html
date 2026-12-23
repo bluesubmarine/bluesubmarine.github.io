@@ -18,7 +18,12 @@ layout: default
             <article class="article  article--post">
               <h2><a href="{{ article.url | relative_url }}">{{ article.title | escape }}</a></h2>
               <small class="small  post-meta"><time datetime="{{ article.date | date_to_xmlschema }}">{{ article.date | date: "%Y-%m-%d" }}</time></small>
-              {{ article.excerpt | markdownify | truncatewords: 60 }}
+              {% if page.excerpt_length %}
+                <p>{{ article.excerpt | default: article.content | markdownify | strip_html | strip | truncate: page.excerpt_length, "…" | escape }}</p>
+                <p><a href="{{ article.url | relative_url }}" aria-label="阅读全文：{{ article.title | escape }}">阅读全文 →</a></p>
+              {% else %}
+                {{ article.excerpt | markdownify | truncatewords: 60 }}
+              {% endif %}
             </article>
           </li>
         {% endfor %}
